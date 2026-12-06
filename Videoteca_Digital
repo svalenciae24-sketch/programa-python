@@ -1,0 +1,64 @@
+
+#Fase 5 - Evaluación Final POA
+#Curso: Fundamentos de Programación (213022) - UNAD
+#Estudiante: Sebastian Valencia Escobar
+#Grupo: 659
+#Programa: Ingeniería en Inteligencia Artificial y Ciencia de Datos
+#Centro: Centro zur
+
+#Problema 4: Videoteca digital.
+
+
+# ---------------------------------------------------------------
+# R1. Matriz del catálogo
+# Formato de cada fila: [Título, Año de lanzamiento, Calificación (1 a 10), Género]
+# ---------------------------------------------------------------
+catalogo = [
+    ["Cielo de Ceniza",    2021, 8.5, "Drama"],
+    ["La Ruta del Norte",  2018, 9.0, "Aventura"],
+    ["Sombras del Mar",    2010, 9.2, "Misterio"],
+    ["Ritmo Urbano",       2022, 6.5, "Comedia"],
+    ["El Viejo Reloj",     2005, 5.0, "Drama"],
+    ["Horizonte Final",    2015, 8.0, "Ciencia ficción"],
+    ["Noche de Verano",    2019, 7.9, "Romance"],
+    ["Código Rojo",        2023, 8.8, "Acción"],
+]
+
+# Criterios definidos para la búsqueda
+CALIFICACION_MINIMA = 8.0   # calificación mínima requerida (1 a 10)
+ANIO_LIMITE = 2015          # año de lanzamiento mínimo requerido
+
+
+# ---------------------------------------------------------------
+# R2. Función que cuenta los títulos que cumplen ambos criterios
+# ---------------------------------------------------------------
+def contar_titulos(matriz, calificacion_minima, anio_limite):
+    """Recorre la matriz y devuelve cuántos títulos cumplen los dos criterios."""
+    contador = 0  # se inicia fuera del ciclo para que acumule el total
+
+    for fila in matriz:
+        anio = fila[1]
+        calificacion = fila[2]
+
+        # Ambas condiciones deben cumplirse al mismo tiempo (and)
+        if calificacion >= calificacion_minima and anio >= anio_limite:
+            contador = contador + 1
+
+    return contador  # fuera del ciclo: se devuelve el total al terminar de recorrer
+
+
+# ---------------------------------------------------------------
+# R3. Función principal: llama a la función y muestra el resultado
+# ---------------------------------------------------------------
+def main():
+    total = contar_titulos(catalogo, CALIFICACION_MINIMA, ANIO_LIMITE)
+
+    print("=== VIDEOTECA DIGITAL ===")
+    print("Criterios aplicados:")
+    print("  - Calificación mayor o igual a:", CALIFICACION_MINIMA)
+    print("  - Año de lanzamiento mayor o igual a:", ANIO_LIMITE)
+    print("Total de títulos que cumplen ambos criterios:", total)
+
+
+if __name__ == "__main__":
+    main()
